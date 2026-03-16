@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-flask
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hello-flask
+  template:
+    metadata:
+      labels:
+        app: hello-flask
+    spec:
+      containers:
+        - name: hello-flask
+          image: hello-flask:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
